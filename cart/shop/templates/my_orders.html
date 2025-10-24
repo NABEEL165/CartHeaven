@@ -1,0 +1,178 @@
+{% extends 'layouts/main.html' %}
+{% block content %}
+
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="mb-4 fw-bold text-primary">
+                    <i class="fa fa-shopping-bag"></i> My Orders
+                </h2>
+                <p class="text-muted">Track and view all your orders</p>
+                <hr>
+            </div>
+        </div>
+
+        {% if orders %}
+            <div class="row">
+                {% for order in orders %}
+                <div class="col-lg-12 mb-4">
+                    <div class="card shadow-sm order-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-0 fw-bold">
+                                    <i class="fa fa-hashtag"></i> Order #{{ order.id }}
+                                </h6>
+                                <small class="text-muted">Placed on {{ order.created_at|date:"M d, Y - h:i A" }}</small>
+                            </div>
+                            <div>
+                                {% if order.status == 'accepted' %}
+                                    <span class="badge bg-success status-badge">
+                                        <i class="fa fa-check-circle"></i> Accepted
+                                    </span>
+                                {% elif order.status == 'rejected' %}
+                                    <span class="badge bg-danger status-badge">
+                                        <i class="fa fa-times-circle"></i> Rejected
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark status-badge">
+                                        <i class="fa fa-clock-o"></i> Pending
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold text-dark mb-2">
+                                        <i class="fa fa-user"></i> Customer Details
+                                    </h6>
+                                    <p class="mb-1"><strong>Name:</strong> {{ order.name }}</p>
+                                    <p class="mb-1"><strong>Phone:</strong> {{ order.phone }}</p>
+                                    <p class="mb-1"><strong>City:</strong> {{ order.city }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="fw-bold text-dark mb-2">
+                                        <i class="fa fa-map-marker"></i> Shipping Address
+                                    </h6>
+                                    <p class="mb-1">{{ order.address }}</p>
+                                    <p class="mb-1">{{ order.city }}</p>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-1">
+                                        <strong><i class="fa fa-credit-card"></i> Payment Method:</strong> 
+                                        <span class="badge bg-info">{{ order.payment }}</span>
+                                    </p>
+                                </div>
+                                <div class="col-md-6 text-md-end">
+                                    {% if order.status == 'accepted' %}
+                                        <div class="alert alert-success mb-0 py-2">
+                                            <i class="fa fa-check"></i> Your order has been accepted and is being processed!
+                                        </div>
+                                    {% elif order.status == 'rejected' %}
+                                        <div class="alert alert-danger mb-0 py-2">
+                                            <i class="fa fa-info-circle"></i> Sorry, this order was rejected. Please contact support.
+                                        </div>
+                                    {% else %}
+                                        <div class="alert alert-warning mb-0 py-2">
+                                            <i class="fa fa-hourglass-half"></i> Your order is awaiting approval.
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fa fa-calendar"></i> Order Date: {{ order.created_at|date:"F d, Y" }}
+                                </small>
+                                {% if order.status == 'accepted' %}
+                                    <span class="text-success fw-bold">
+                                        <i class="fa fa-truck"></i> Ready for Delivery
+                                    </span>
+                                {% elif order.status == 'pending' %}
+                                    <span class="text-warning fw-bold">
+                                        <i class="fa fa-clock-o"></i> Processing
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-sm text-center py-5">
+                        <div class="card-body">
+                            <i class="fa fa-shopping-cart" style="font-size: 5rem; color: #ccc;"></i>
+                            <h4 class="mt-4 text-muted">No Orders Yet</h4>
+                            <p class="text-muted">You haven't placed any orders yet. Start shopping!</p>
+                            <a href="/collections/" class="btn btn-primary mt-3">
+                                <i class="fa fa-shopping-bag"></i> Browse Products
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+    .order-card {
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+    }
+    
+    .order-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .order-card .card-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+    }
+    
+    .status-badge {
+        padding: 8px 15px;
+        font-size: 0.95rem;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+    
+    .card-body {
+        padding: 20px;
+    }
+    
+    .card-footer {
+        border-top: 1px solid #e0e0e0;
+    }
+    
+    .alert {
+        border-radius: 8px;
+    }
+    
+    h2 {
+        color: #2c3e50;
+    }
+    
+    .badge.bg-info {
+        background-color: #17a2b8 !important;
+        padding: 5px 10px;
+    }
+    
+    .fa {
+        margin-right: 5px;
+    }
+</style>
+
+{% endblock content %}

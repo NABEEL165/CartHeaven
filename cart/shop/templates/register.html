@@ -1,0 +1,130 @@
+{% extends 'layouts/main.html' %}
+{% block content %}
+
+<section class="register-container d-flex align-items-center justify-content-center">
+    <div class="register-box">
+        <h2 class="text-center mb-4">Create Account</h2>
+        {% include 'inc/messages.html' %}
+
+        <form method="post" action="">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label for="id_username" class="form-label">Your name</label>
+                {{ form.username }}
+                {% if form.errors.username %}
+                    <div class="text-danger">{{ form.errors.username }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_email" class="form-label">Email</label>
+                {{ form.email }}
+                {% if form.errors.email %}
+                    <div class="text-danger">{{ form.errors.email }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_password1" class="form-label">Password</label>
+                {{ form.password1 }}
+                {% if form.errors.password1 %}
+                    <div class="text-danger">{{ form.errors.password1 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label for="id_password2" class="form-label">Re-enter password</label>
+                {{ form.password2 }}
+                {% if form.errors.password2 %}
+                    <div class="text-danger">{{ form.errors.password2 }}</div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100">Create your Cart|Heaven Account</button>
+        </form>
+
+        <p class="mt-4 text-center">
+            Already have an account? <a href="/login/" class="link-primary">Sign-In</a>
+        </p>
+    </div>
+</section>
+
+<style>
+    body {
+        background-color: #f3f3f3;
+        font-family: Arial, sans-serif;
+    }
+
+    .register-container {
+        min-height: 100vh;
+        padding: 20px;
+        background-color: #f3f3f3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .register-box {
+        background-color: white;
+        padding: 30px 25px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .form-control {
+        border-radius: 4px;
+        padding: 10px;
+        font-size: 14px;
+        border: 1px solid #ddd;
+        width: 100%;
+    }
+
+    .btn-warning {
+        background-color: #f0c14b;
+        border-color: #a88734;
+        color: #111;
+        padding: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .btn-warning:hover {
+        background-color: #ddb347;
+    }
+
+    .text-danger {
+        font-size: 13px;
+        margin-top: 4px;
+    }
+
+    .link-primary {
+        color: #0066c0;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .link-primary:hover {
+        text-decoration: underline;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    @media (max-width: 400px) {
+        .register-box {
+            padding: 20px 15px;
+        }
+    }
+</style>
+
+{% endblock content %}

@@ -1,0 +1,134 @@
+
+{% extends 'layouts/main.html' %}
+{% block content %}
+
+<div class="row">
+  {% if products %}
+    {% for item in products %}
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card h-100">
+          <div class="row g-0">
+
+            <div class="col-md-4">
+              <a href="{% url 'product_details' item.Category.name item.name %}">
+                {% if item.product_image %}
+                <img src="{{ item.product_image.url }}" class="img-fluid rounded-start" alt="{{ item.name }}">
+                {% else %}
+                <img src="https://via.placeholder.com/300x300?text={{ item.name|truncatechars:20 }}" class="img-fluid rounded-start" alt="{{ item.name }}">
+                {% endif %}
+              </a>
+            </div>
+
+            
+            <div class="col-md-8">
+              <div class="card-body">
+                <h5 class="card-title text-primary">{{ item.name }}</h5>
+                <p class="card-text mb-2">
+                  <span class="old_price text-muted"><s>Rs.{{ item.original_price | stringformat:'d' }}</s></span><br>
+                  <span class="new_price fw-bold text-success">Rs.{{ item.selling_price | stringformat:'d' }}</span>
+                </p>
+                <a href="{% url 'product_details' item.Category.name item.name %}" class="btn btn-sm btn-outline-primary mt-2">View Details</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="col-12 d-flex justify-content-center align-items-center">
+      <div class="no-results-container">
+        <img src="https://static.thenounproject.com/png/1191919-200.png" alt="No products found" width="100">
+        <h5>No results found</h5>
+        <p>Please check the spelling or try searching for something else.</p>
+        <a href="{% url 'collections' %}" class="btn btn-outline-primary">Continue Shopping</a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+
+.card.h-100 {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.card.h-100:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px 0 0 12px;
+}
+
+
+.card-body {
+  padding: 10px;
+}
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #007bff;
+  margin-bottom: 5px;
+}
+.card-title:hover {
+  color: #0056b3;
+}
+.card-text .old_price {
+  font-size: 0.9rem;
+}
+.card-text .new_price {
+  font-size: 1rem;
+  color: rgb(247, 14, 14);
+  background-color: #28a745; 
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.btn-outline-primary {
+  border-radius: 20px;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  transition: all 0.3s ease;
+}
+.btn-outline-primary:hover {
+  background-color: #007bff;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+
+.no-results-container {
+  min-height: 300px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  padding: 40px 20px;
+  text-align: center;
+}
+.no-results-container img {
+  opacity: 0.5;
+  margin-bottom: 15px;
+}
+.no-results-container h5 {
+  color: #e0dcd7;
+  margin-bottom: 10px;
+}
+.no-results-container p {
+  color:rgb(39, 43, 39);
+  margin-bottom: 20px;
+}
+</style>
+
+{% endblock content %} 
+
+
+

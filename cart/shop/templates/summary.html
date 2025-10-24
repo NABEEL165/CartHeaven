@@ -1,0 +1,44 @@
+<div class="container mt-4">
+    <h2 class="text-center fw-bold text-dark mb-4">📦 Order Summary</h2>
+    <div class="card shadow-sm p-4 rounded-3">
+        <table class="table table-bordered table-hover align-middle text-center">
+            <thead class="table-primary">
+                <tr>
+                    <th>Full Name</th>
+                    <th>Address</th>
+                    <th>City</th>
+                    <th>Phone</th>
+                    <th>Payment</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.name }}</td>
+                    <td>{{ order.address }}</td>
+                    <td>{{ order.city }}</td>
+                    <td>{{ order.phone }}</td>
+                    <td>{{ order.payment }}</td>
+                    <td>{{ order.created_at|date:"M d, Y - h:i A" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-muted">No orders found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+.table-primary th {
+    background-color: #2874f0;
+    color: white;
+}
+.card {
+    background-color: white;
+    border-radius: 12px;
+}
+</style>

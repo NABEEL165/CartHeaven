@@ -1,0 +1,277 @@
+<!-- Modern Footer -->
+<footer class="site-footer mt-5">
+  <div class="container py-5">
+    <div class="row g-4">
+      <!-- About Section -->
+      <div class="col-12 col-md-4">
+        <h5 class="mb-3 footer-heading">
+          <i class="fas fa-shopping-bag me-2"></i>CartHeaven
+        </h5>
+        <p class="text-muted mb-3">Your one-stop shop for the latest products at the best prices. Quality guaranteed, satisfaction assured.</p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" aria-label="Facebook" class="social-link">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" aria-label="Instagram" class="social-link">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" aria-label="Twitter" class="social-link">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" aria-label="YouTube" class="social-link">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="col-6 col-md-2">
+        <h6 class="text-uppercase fw-semibold mb-3 footer-heading">Shop</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="/collections/"><i class="fas fa-angle-right me-2"></i>All Products</a></li>
+          <li><a href="/collections/"><i class="fas fa-angle-right me-2"></i>Categories</a></li>
+          <li><a href="#"><i class="fas fa-angle-right me-2"></i>Deals</a></li>
+          <li><a href="#"><i class="fas fa-angle-right me-2"></i>New Arrivals</a></li>
+        </ul>
+      </div>
+      
+      <!-- Support Section -->
+      <div class="col-6 col-md-3">
+        <h6 class="text-uppercase fw-semibold mb-3 footer-heading">Support</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="#"><i class="fas fa-angle-right me-2"></i>Help Center</a></li>
+          <li><a href="#"><i class="fas fa-angle-right me-2"></i>Track Order</a></li>
+          <li><a href="#"><i class="fas fa-angle-right me-2"></i>Shipping Info</a></li>
+          <li><a href="#"><i class="fas fa-angle-right me-2"></i>Returns</a></li>
+        </ul>
+      </div>
+      
+      <!-- Contact Section -->
+      <div class="col-12 col-md-3">
+        <h6 class="text-uppercase fw-semibold mb-3 footer-heading">Contact Us</h6>
+        <ul class="list-unstyled footer-contact">
+          <li class="mb-2">
+            <i class="fas fa-envelope me-2"></i>
+            <a href="mailto:support@cartheaven.com">support@cartheaven.com</a>
+          </li>
+          <li class="mb-2">
+            <i class="fas fa-phone me-2"></i>
+            <a href="tel:+1234567890">+1 (234) 567-890</a>
+          </li>
+          <li class="mb-2">
+            <i class="fas fa-map-marker-alt me-2"></i>
+            <span>123 Shopping Street, NY 10001</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Footer Bottom -->
+    <hr class="my-4 footer-divider">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small">
+      <span class="text-muted">© 2025 <strong>CartHeaven</strong>. All rights reserved.</span>
+      <div class="d-flex gap-4 mt-3 mt-md-0">
+        <a href="#" class="footer-bottom-link"><i class="fas fa-shield-alt me-1"></i>Privacy Policy</a>
+        <a href="#" class="footer-bottom-link"><i class="fas fa-file-contract me-1"></i>Terms of Service</a>
+        <a href="#" class="footer-bottom-link"><i class="fas fa-cookie-bite me-1"></i>Cookies</a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn" class="scroll-top-btn" title="Go to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+</footer>
+
+<style>
+/* ========================================
+   Modern Footer Styles
+   ======================================== */
+.site-footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2874f0, #fb641b, #16a34a);
+}
+
+.footer-heading {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: #2874f0;
+  border-radius: 2px;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a,
+.footer-contact a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: #2874f0;
+  transform: translateX(5px);
+}
+
+.footer-links i,
+.footer-contact i {
+  color: #2874f0;
+  font-size: 0.85rem;
+}
+
+.footer-contact li {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+}
+
+.footer-contact a:hover {
+  color: #2874f0;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1 !important;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.social-link:hover {
+  background: #2874f0;
+  color: white !important;
+  transform: translateY(-5px) rotate(5deg);
+  box-shadow: 0 5px 15px rgba(40, 116, 240, 0.4);
+}
+
+.footer-divider {
+  border-color: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+}
+
+.footer-bottom-link {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.footer-bottom-link:hover {
+  color: #2874f0;
+}
+
+/* Scroll to Top Button */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #2874f0, #0b61e1);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(40, 116, 240, 0.4);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.scroll-top-btn:hover {
+  background: linear-gradient(135deg, #0b61e1, #2874f0);
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(40, 116, 240, 0.6);
+}
+
+.scroll-top-btn.show {
+  display: flex;
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-heading::after {
+    width: 30px;
+    height: 2px;
+  }
+  
+  .social-link {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+  
+  .scroll-top-btn {
+    width: 45px;
+    height: 45px;
+    bottom: 20px;
+    right: 20px;
+  }
+}
+</style>
+
+<script>
+// Scroll to Top Button Functionality
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+window.addEventListener('scroll', function() {
+  if (window.pageYOffset > 300) {
+    scrollTopBtn.classList.add('show');
+  } else {
+    scrollTopBtn.classList.remove('show');
+  }
+});
+
+scrollTopBtn.addEventListener('click', function() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+</script>

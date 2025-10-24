@@ -1,0 +1,376 @@
+{% load static %}
+
+<!-- Modern Hero Carousel -->
+<div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+  </div>
+
+  <div class="carousel-inner">
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <div class="carousel-image-wrapper">
+        <img class="d-block w-100 carousel-img"
+          src="{% static 'images/ecommerce-online-shopping-marketing-concept-vector-stock-illustration_618588-583.avif' %}"
+          alt="Big Deals">
+        <div class="carousel-overlay"></div>
+      </div>
+      <div class="carousel-caption">
+        <div class="carousel-content animate__animated animate__fadeInUp">
+          <span class="caption-badge">
+            <i class="fas fa-tag me-2"></i>Limited Time Offer
+          </span>
+          <h2 class="caption-title">Big Deals, Best Prices</h2>
+          <p class="caption-text">Shop smarter with CartHeaven's latest offers and exclusive deals!</p>
+          <a href="/collections/" class="btn btn-lg btn-light carousel-btn">
+            <i class="fas fa-shopping-bag me-2"></i>Shop Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <div class="carousel-image-wrapper">
+        <img class="d-block w-100 carousel-img"
+          src="{% static 'images/inline_image_preview (1).avif' %}"
+          alt="Top Brands">
+        <div class="carousel-overlay"></div>
+      </div>
+      <div class="carousel-caption">
+        <div class="carousel-content animate__animated animate__fadeInUp">
+          <span class="caption-badge">
+            <i class="fas fa-star me-2"></i>Premium Brands
+          </span>
+          <h2 class="caption-title">Top Brands, Trusted Quality</h2>
+          <p class="caption-text">Discover electronics, fashion, and more from the best brands!</p>
+          <a href="/collections/" class="btn btn-lg btn-light carousel-btn">
+            <i class="fas fa-bolt me-2"></i>Explore Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <div class="carousel-image-wrapper">
+        <img class="d-block w-100 carousel-img"
+          src="{% static 'images/e-commerce-1920-x-1080-wallpaper-254ablaz0ncfhx90.jpg' %}"
+          alt="Fast Delivery">
+        <div class="carousel-overlay"></div>
+      </div>
+      <div class="carousel-caption">
+        <div class="carousel-content animate__animated animate__fadeInUp">
+          <span class="caption-badge">
+            <i class="fas fa-shipping-fast me-2"></i>Fast & Reliable
+          </span>
+          <h2 class="caption-title">Fast Delivery & Easy Returns</h2>
+          <p class="caption-text">Your satisfaction is our priority. Shop with confidence!</p>
+          <a href="/collections/" class="btn btn-lg btn-light carousel-btn">
+            <i class="fas fa-arrow-right me-2"></i>Start Shopping
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-icon">
+      <i class="fas fa-chevron-left"></i>
+    </span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-icon">
+      <i class="fas fa-chevron-right"></i>
+    </span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<style>
+/* ========================================
+   Modern Carousel Styling
+   ======================================== */
+.carousel {
+  border-radius: 0;
+  overflow: hidden;
+  margin: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.carousel-fade .carousel-item {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-fade .carousel-item.active {
+  opacity: 1;
+}
+
+.carousel-image-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-img {
+  height: 550px;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 8s ease-out;
+}
+
+.carousel-item.active .carousel-img {
+  transform: scale(1.1);
+}
+
+.carousel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(40, 116, 240, 0.4) 100%);
+}
+
+/* Caption Styling */
+.carousel-caption {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  text-align: left;
+  left: 10%;
+  right: 10%;
+  bottom: 25%;
+  transform: translateY(0);
+}
+
+.carousel-content {
+  max-width: 600px;
+}
+
+.caption-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.caption-title {
+  color: #fff;
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.caption-text {
+  color: #f1f1f1;
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-btn {
+  background: white;
+  color: #2874f0;
+  border: none;
+  border-radius: 50px;
+  padding: 0.875rem 2.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-btn:hover {
+  background: #2874f0;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(40, 116, 240, 0.4);
+}
+
+/* Indicators */
+.carousel-indicators {
+  bottom: 30px;
+  margin-bottom: 0;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 50px;
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: none;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.carousel-indicators .active {
+  background-color: #fff;
+  width: 70px;
+}
+
+/* Controls */
+.carousel-control-prev,
+.carousel-control-next {
+  width: 60px;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+}
+
+.carousel-control-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.carousel-control-prev:hover .carousel-control-icon,
+.carousel-control-next:hover .carousel-control-icon {
+  background: rgba(40, 116, 240, 0.8);
+  border-color: white;
+  transform: scale(1.1);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 1200px) {
+  .caption-title {
+    font-size: 2.8rem;
+  }
+  
+  .caption-text {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .carousel-img {
+    height: 450px;
+  }
+  
+  .carousel-caption {
+    left: 5%;
+    right: 5%;
+    bottom: 20%;
+  }
+  
+  .caption-title {
+    font-size: 2.2rem;
+  }
+  
+  .caption-text {
+    font-size: 1rem;
+  }
+  
+  .carousel-btn {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-img {
+    height: 350px;
+  }
+  
+  .carousel-caption {
+    text-align: center;
+    left: 5%;
+    right: 5%;
+    bottom: 15%;
+  }
+  
+  .carousel-content {
+    margin: 0 auto;
+  }
+  
+  .caption-badge {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .caption-title {
+    font-size: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .caption-text {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    display: none;
+  }
+  
+  .carousel-btn {
+    padding: 0.625rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .carousel-control-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .carousel-indicators [data-bs-target] {
+    width: 35px;
+    height: 4px;
+  }
+  
+  .carousel-indicators .active {
+    width: 50px;
+  }
+}
+
+@media (max-width: 576px) {
+  .carousel-img {
+    height: 280px;
+  }
+  
+  .carousel-caption {
+    bottom: 10%;
+  }
+  
+  .caption-title {
+    font-size: 1.5rem;
+  }
+  
+  .carousel-btn {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+  }
+  
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 40px;
+  }
+}
+</style>

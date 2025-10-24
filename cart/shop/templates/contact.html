@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout Page</title>
+  <style>
+    .amazon-navbar {
+  background-color: #131921;
+  padding: 10px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.amazon-logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: rgb(36, 233, 151) !important;
+}
+
+
+.amazon-search {
+  flex-grow: 1;
+  max-width: 600px;
+  padding: 0 10px;
+}
+
+.amazon-search input {
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  height: 38px;
+}
+
+.amazon-search button {
+  border-radius: 0;
+  font-weight: bold;
+}
+
+
+.navbar-nav .nav-link {
+  color: white !important;
+  margin: 0 5px;
+  text-align: center;
+  font-size: 14px;
+  padding: 5px 10px;
+  transition: background 0.2s;
+}
+
+.navbar-nav .nav-link:hover {
+  background-color: #232f3e;
+  border-radius: 4px;
+}
+
+
+.navbar-toggler {
+  border: 1px solid #fff;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+    body {
+      font-family: "Amazon Ember", Arial, sans-serif;
+      background-color: #f3f3f3;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .checkout-container {
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: #f8f8f8;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #111;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #111;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #4eeee6;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background-color: #5acef1; 
+      color: #111;
+      padding: 12px;
+      border: 1px solid #fcd200;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #7ab8eb;
+    }
+
+    button:active {
+      background-color: #26e600;
+    }
+
+
+
+
+ 
+
+  </style>
+</head> 
+<body>
+ <a class="navbar-brand amazon-logo" href="/index/">
+      <i class="fa fa-cart-plus me-1"></i> Cart|Heaven
+    </a>
+
+<div class="checkout-container">
+  <h2>Checkout</h2>
+  <form method="POST">
+     
+    {% csrf_token %}
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Your name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+    <label for="address">Address</label>
+    <textarea id="address" name="address" placeholder="Your delivery address" required></textarea>
+
+    <label for="phone">Phone Number</label>
+    <input type="text" id="phone" name="phone" placeholder="10-digit phone number" required>
+
+    <button onclick="fun()" type="submit">Place your order</button>
+  </form>
+</div>
+
+
+
+<script>
+    function fun() {
+    var name = document.getElementById('name').innerHTML;
+
+    if (name === "") {
+        alert('Your order successfully submited');
+    }
+    
+}
+
+</script>
+
+</body>
+</html>
